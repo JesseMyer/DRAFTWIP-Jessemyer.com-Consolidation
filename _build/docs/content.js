@@ -7,9 +7,9 @@ exports.C = {
   creds: 'TOGAF 9 Master Architect  ·  SEI CPAA  ·  ITIL v3  ·  AWS Cloud Practitioner  ·  IEEE Digital Transformation Expert',
   open: 'Open to Technology Leadership roles: CTO, Chief Architect, VP Architecture, AI Strategy.',
   summary: [
-    'I take ownership of the architecture function, the technology roadmap, and the hard calls between them, and I mentor the architects and engineers who carry the work forward. Twenty-plus years, seven Fortune 100 enterprises, and more than 500 programs across insurance, healthcare, financial services and industrial services.',
+    'I take ownership of the architecture function and the technology roadmap, and I mentor the architects and engineers who carry the work forward. Twenty-plus years, seven Fortune 100 enterprises, and more than 500 programs across insurance, healthcare, financial services and industrial services.',
     'The through-line is consistent: walk into the hardest estate in the building, map it honestly, and leave a plan that survives contact with the organization. That has meant a $3.3B acquisition moved to AWS before a contractual deadline, a $3B line of business pulled back from platform failure, and governance for 1,500+ architecture reviews a year without becoming the bottleneck.',
-    'I work with AI every day as an architect-practitioner: Claude, Cursor, Gemini, Microsoft 365 Copilot, NotebookLM and Dataiku are part of how I analyze, model and deliver. The consolidated jessemyer.com was directed, reviewed and corrected by me and built with that toolchain.'
+    'I work with AI every day as an architect-practitioner: Claude, Cursor, Gemini and NotebookLM are part of how I analyze, model and deliver.'
   ],
   stats: [['20+', 'Years in technology'], ['500+', 'Programs and projects'], ['$3.3B', 'Largest M&A led'], ['10,000+', 'Systems governed'], ['7', 'Fortune 100 firms']],
   stats2: [['$140B+', 'Enterprise revenue governed'], ['3,500+', 'Architecture reviews'], ['250%+', 'Performance gain, Waste Management'], ['64%', 'Fewer interfaces, Lincoln Financial'], ['70%+', 'Activity data normalized']],
@@ -18,9 +18,10 @@ exports.C = {
       intro: 'Embedded advisor placed with enterprise clients. Through Wittij I advised the Chief Architect\'s office at Lincoln Financial Group, and I now advise NHPRI.',
       groups: [
         { h: 'NHPRI, current engagement', b: [
-          'Building the architecture practice and governing a portfolio in motion: architecture review boards, practices that combine TOGAF with the Wittij method, and solution profiles and logical designs for active projects.',
-          'Architecture for Claims for the Provider Portal, the Finance replatform to Oracle, and data modernization onto a consolidated lake.',
-          'Created and normalized the application catalog, and produced security architecture assessments, models and views for regulators.' ] },
+          'Data modernization: architecture for consolidating enterprise data onto a lake, with the models, views and sequencing the program runs on.',
+          'Claims for the Provider Portal: solution architecture, logical designs and solution profiles for the claims capability.',
+          'Architecture governance: stood up architecture review boards and the options-analysis practice behind their decisions, combining TOGAF with the Wittij method.',
+          'Security architecture and audit: assessments, models and views for regulators, and architecture audit material for HIPAA and related reviews. Created and normalized the application catalog. Steward for the Finance replatform to Oracle.'] },
         { h: 'Lincoln Financial Group (Fortune 150), advisor to the VP Chief Architect', b: [
           'Senior advisor to the Architecture Review Board, Software Review Board, Federated Architecture Monthly, Cloud Migration, EA Intake and EA Peer Review: 300+ submissions a year across 1,200+ vendors, 2,000+ systems and multi-petabyte data. Solution-architected 70+ programs.',
           'Liberty Life M&A (2018 to 2019): led enterprise architecture for a $3.3B acquisition. 200+ systems integrated, 2+ PB moved to AWS, 3,000+ users onboarded, 150+ artifacts across 12 SAFe trains, all before the transition-services deadline.',
@@ -54,10 +55,10 @@ exports.C = {
   ],
   skills: [
     ['Leadership', 'Technology strategy and roadmaps, architecture practice building, governance (ARB, SRB), executive communication, mentoring, vendor and RFP arbitration, M&A integration, operating model design'],
-    ['AI and data', 'AI strategy and governance, LLM adoption, MCP and agent frameworks, vector stores, RAG, Azure OpenAI, Databricks, Dataiku, data science strategy, Tableau, Informatica, Denodo'],
+    ['AI and data', 'AI strategy and governance, LLM adoption, MCP and agent frameworks, vector stores, RAG, Azure OpenAI, Databricks, data science strategy, Tableau, Informatica, Denodo; solutions architected on Dataiku'],
     ['Cloud and platform', 'AWS, Azure, Terraform, CloudFormation, Cloud Foundry, landing zones, migration and TCO, BCDR; Bedrock, Snowflake and Kubernetes at architecture, strategy and standards level'],
     ['Methods', 'TOGAF 9 ADM, SEI ATAM, ArchiMate, SAFe, ITIL, SIPOC, Wittij People Centric Architecture'],
-    ['Daily AI toolchain', 'Claude and Claude Code, Cursor, Gemini, Microsoft 365 Copilot, GitHub Copilot, NotebookLM, Perplexity, Midjourney']
+    ['Daily AI toolchain', 'Claude and Claude Code, Cursor, Gemini, NotebookLM, Perplexity, Midjourney; Microsoft 365 Copilot where a client standardizes on it']
   ],
   certs: [
     'TOGAF 9 Certified Master Architect, The Open Group (2013 to present)',
@@ -98,6 +99,29 @@ exports.C = {
     ['Prescreen of One', 'Nationwide', 'A real-time credit decision inside the service call. 2013 CEO Award.', 'Put the decision where the customer is, and put the rules where they cannot be skipped.']
   ],
   writing: 'Eighteen essays and twelve program write-ups at jessemyer.com/perspectives, including "A Case for A.I. for E.A." (2017), "Enterprise Architecture Archaeology", "Can AI do EA work?", "Identity Insurance 2125" and "Twelve Programs, One Site".',
-  additional: 'Co-owner of MyersMiles, a motorsports and travel media company (myersmiles.com). Active COMSCC and SCDA competitor; official photographer at 40+ events. Student pilot.',
-  resilience: 'In 2025 I was diagnosed with Stage 3 esophageal cancer. I kept delivering through treatment, and I am in full remission.'
+  additional: 'Savanna and I operate MyersMiles, a motorsports and travel media company (myersmiles.com). We photograph the events and I drive in them: active COMSCC and SCDA competitor, official photographers at 40+ events. Student pilot.',
+  soft: [
+    ['Complexity navigation', 'Walks into tangled, politically charged environments and produces a clear, actionable path forward, whether the starting point is one outdated diagram or a 2,000-application portfolio.'],
+    ['Political survivability', 'Recommends what is technically correct and survivable in the organization. Holds the line on the better recommendation without torching the relationships needed to implement it.'],
+    ['Visual storytelling', 'Architecture deliverables are executive-grade visual narratives that turn complexity into decisions that stick.'],
+    ['Authentic embedding', 'Seven-plus years as an embedded consultant, described as "a true teammate". Operates as if accountable for the client\'s outcomes.'],
+    ['Early adoption instinct', 'Enterprise VR in 2016, a vision AI proof of concept in 2017, and "A Case for A.I. for E.A." in October 2017: proves the technology out before the field follows.'],
+    ['Builder from nothing', 'Has repeatedly created practices, repositories, governance, roadmaps and standards where none existed, and won the buy-in to keep them.'],
+    ['Energy management', 'Direct and challenging in design sessions, patient in stakeholder alignment, approachable when the moment calls for lowering defenses.']
+  ],
+  detail: {
+    'Liberty Life M&A': ['I mapped every inherited system, gave each one a single decision, and moved what mattered to AWS in waves, before the lease on the seller\'s systems ran out.', ['200+|systems integrated', '2+ PB|moved to AWS', '3,000+|users onboarded', '12|SAFe trains, one repository'], 'Rehost first, modernize later: technical debt comes along, and certainty of exit is bought.'],
+    'Cloud Readiness': ['I scored every application the same way, 100+ measurements each, and put the whole portfolio in one dashboard executives could explore.', ['2,000+|applications assessed', '100+|metrics per system', '50%|of the IT portfolio', '600+|systems in the data center phase'], 'Every application at 100+ metrics: no deep dive on any one system, but the whole frame for the decision.'],
+    'The Alternate': ['I co-led the analysis that charted every critical system, what it depends on, and where it lands when its home is down.', ['600+|systems in one inventory', '300+|mission-critical apps tiered', '12 to 6|sites recommended', '4|environments charted alike'], 'Interviews plus CMDB extraction: slower than trusting the CMDB, and far more accurate.'],
+    'Signal from Noise': ['I architected the system that cleaned the activity data, then led the strategy that turned it into models and a daily brief for the C-suite.', ['70%+|activity data normalized', '200+|data science artifacts', 'Daily|C-suite brief', 'All|lines of business adopted'], 'Normalize before modeling: a slower first model, and one leadership trusted.'],
+    'Comp Consolidation': ['I mapped how the work really flowed, 300+ processes of it, and turned that into one consolidation plan the C-suite approved.', ['64%|fewer dependent interfaces', '300+|SIPOC analyses', '170+|artifacts produced', '3|payee groups covered'], 'Analyze processes before systems: a slower start, and a plan that falls out of the map.'],
+    'The Switchboard': ['I led ten architects designing one service desk, one integration layer, and one phone system behind it.', ['24 to 1|target platform', '10|architects led', '~50%|faster architecture delivery', '100+|features per increment'], 'An API layer before the systems of record: slower than point to point, and the mess does not move with you.'],
+    'Burning Platform': ['I forecast the overload before it happened, moved the data tier to the cloud, and left the application people knew untouched.', ['250%+|average performance gain', '$3B+|operation protected', '5|roadmap domains', '18 mo|arrival to handoff'], 'Modernize the data tier, not the application: application debt stays, and the business never stops.'],
+    'Vision AI Seed': ['I made the case for teaching cameras to see overfilled containers, mentored a technical analyst through a small proof of concept, and left it ready to grow.', ['100+|people on the team it became', '49|states in the footprint', '1|analyst mentored', 'Small|proof, on existing routes'], 'Seed it; do not fund a program: a slower path to scale, and a proof cheap enough to try.'],
+    'Bare Metal to Platform': ['As lead enterprise architect I helped move the estate from J2EE and WebSphere to a platform, on a private cloud built from bare metal.', ['$1B+|transformation', '26+|business units, one roadmap', '5|enterprise roadmaps owned', '$18B|annual volume served'], 'A platform, not a stack per application: applications must change to fit, and every release stops being a project.'],
+    'The Wreck in 3D': ['I proved that a depth-sensing phone could scan a wreck into a 3D model, and that a headset could let anyone stand next to it.', ['3|technologies: 3D scan, VR, AR', '2|use cases demonstrated', '4|platforms proven', '2016|enterprise-first proof'], 'A proof of technology, not a product: no production path yet, and no ambiguity about what was proven.'],
+    'Governance at Scale': ['I ran architecture governance for 55+ Agile teams and led the improvement of the review process, so scrutiny could keep pace with delivery.', ['1,500+|reviews per year', '55+|Agile teams governed', '$2B+|annual IT spend in scope', '$10M to $150M|program budgets'], 'Review depth scaled to program size: small programs get less scrutiny, and large ones get what they need.'],
+    'Prescreen of One': ['When a customer calls for help, the system checks in seconds whether they qualify. If they do, the rep makes the offer before the call ends.', ['2013|Nationwide CEO Award', 'Real time|one customer per request', 'Soft|inquiry, no score impact', '1|shared service, every channel'], 'Rules enforced in the service: less room for rep discretion, and regulation that cannot be skipped.']
+  },
+  essays: ['Twelve Programs, One Site', 'The AI-Assisted Job Search', 'Identity Insurance 2125', 'Can AI do EA work?', 'Enterprise Architecture Archaeology', 'Digital Transformation 3.0 (three parts)', 'The ZUI Architecture Template', 'Storytelling for Architects', 'FUI, Animated GIFs and Zero UI', 'Minimum Viable Product in Hollywood', 'Urban Planning Theories and Big Data', 'Data Visualization for Architects', 'A Case for A.I. for E.A.', 'Seeing the Vertical', 'Rethinking EA Training', 'What Do You Do?']
 };
