@@ -1,0 +1,141 @@
+Jesse Myer
+Clarity from complexity.
+Technology Leadership · Enterprise Architecture · AI Strategy
+Connecticut, New England, United States; remote-native | 1-614-309-4272
+jessemyer.com | linkedin.com/in/jessemyer
+TOGAF 9 Master Architect · SEI CPAA · ITIL v3 · AWS Cloud Practitioner · IEEE Digital Transformation Expert
+Open to Technology Leadership roles: CTO, Chief Architect, VP Architecture, AI Strategy.
+
+
+Professional Summary
+I take ownership of the architecture function, the technology roadmap, and the hard calls between
+them, and I mentor the architects and engineers who carry the work forward. Twenty-plus years, seven
+Fortune 100 enterprises, and more than 500 programs across insurance, healthcare, financial services
+and industrial services.
+The through-line is consistent: walk into the hardest estate in the building, map it honestly, and leave a
+plan that survives contact with the organization. That has meant a $3.3B acquisition moved to AWS
+before a contractual deadline, a $3B line of business pulled back from platform failure, and governance
+for 1,500+ architecture reviews a year without becoming the bottleneck.
+
+Professional Experience
+Wittij Consulting                                                                October 2018 to Present
+Enterprise Architect and AI Practitioner | Remote
+Embedded advisor placed with enterprise clients. Through Wittij I advised the Chief Architect's office at
+Lincoln Financial Group, and I now advise NHPRI.
+NHPRI, current engagement
+ • Building the architecture practice and governing a portfolio in motion: architecture review boards,
+   practices that combine TOGAF with the Wittij method, and solution profiles and logical designs for
+   active projects.
+ • Architecture for Claims for the Provider Portal, the Finance replatform to Oracle, and data
+   modernization onto a consolidated lake.
+ • Created and normalized the application catalog, and produced security architecture assessments,
+   models and views for regulators.
+Lincoln Financial Group (Fortune 150), advisor to the VP Chief Architect
+ • Senior advisor to the Architecture Review Board, Software Review Board, Federated Architecture
+   Monthly, Cloud Migration, EA Intake and EA Peer Review: 300+ submissions a year across 1,200+
+   vendors, 2,000+ systems and multi-petabyte data. Solution-architected 70+ programs.
+ • Liberty Life M&A (2018 to 2019): led enterprise architecture for a $3.3B acquisition. 200+ systems
+   integrated, 2+ PB moved to AWS, 3,000+ users onboarded, 150+ artifacts across 12 SAFe trains,
+   all before the transition-services deadline.
+ • Cloud Readiness (2020): scored 2,000+ applications for AWS with 100+ metrics each in one
+   executive dashboard; first enterprise TCO by technology stack.
+
+
+
+                                   Jesse Myer · Resume · jessemyer.com · page 1
+ • Signal from Noise (2021): data science strategy that normalized 70%+ of Salesforce activity data
+   and delivered 200+ artifacts, including a daily C-suite brief.
+ • Comp Consolidation (2022): synthesized 300+ SIPOC analyses into one C-suite-approved strategy
+   with 64% fewer dependent interfaces; served as independent RFP arbiter.
+ • The Alternate (2024 onward): co-led enterprise recovery analysis. 600+ systems in one living
+   inventory, 300+ mission-critical applications tiered, 12 sites to 6 recommended.
+ • AI strategy: authored the roadmap for LLM adoption, model evaluation and responsible-AI
+   governance. Led Informatica modernization for a platform running 4,000+ jobs a day.
+
+Aetna                                                                         March 2018 to August 2018
+Lead Program Architect and Channel Domain Lead | Hartford, CT
+ • The Switchboard: led 10 solution and integration architects designing one service platform from 24
+   instances across 12+ lines of business, serving 50M+ members. Salesforce Service Cloud, an API
+   layer on IBM API Connect, and telephony from Avaya to Genesys Cloud CX.
+ • Raised architecture delivery throughput by about 50% inside a program shipping 100+ features per
+   increment. Owned governance for all inbound and outbound channel architecture.
+
+Waste Management                                                                July 2016 to December 2017
+Chief Architect, National Accounts | Windsor, CT
+ • Burning Platform: forecast an imminent platform overload on a $3B+ line of business before it failed,
+   then moved the data tier to SQL Server 2016 on Azure for a 250%+ average performance gain, with
+   an internal architecture and operations team.
+ • Built the architecture practice from nothing: repository, principles, standards, current and target
+   state, and a five-year roadmap across CRM, CPQ, CLM, FSM and ERP.
+ • Vision AI Seed: made the case for camera-based detection of overfilled containers and mentored
+   one technical analyst through the proof of concept. After I left, that seed grew into a 100+ person AI
+   team.
+
+Travelers                                                                           June 2014 to July 2016
+Senior Enterprise Architect | Hartford, CT
+ • Bare Metal to Platform: lead enterprise architect on a $1B+ modernization from J2EE and
+   WebSphere to Cloud Foundry on a private cloud built from bare metal, for 26+ business units.
+ • Owned five enterprise roadmaps (PaaS, cloud application architecture, API management, video
+   streaming, enterprise voice). Domain lead for API management and marketplace.
+ • The Wreck in 3D: proved that a depth-sensing phone could scan a wrecked car into a 3D model
+   viewable in VR, an enterprise-first proof using Unity, Intel RealSense, Project Tango and Oculus
+   Rift.
+
+UnitedHealth Group                                                          October 2013 to June 2014
+Lead Enterprise Architect, Governance and Compliance | Hartford, CT
+ • Governance at Scale: ran architecture governance for 55+ Agile teams, averaging 1,500+ reviews a
+   year on programs from $10M to $150M within $2B+ of annual IT spend.
+ • Led the improvement of the Architecture Technical Review Process, scaling review depth to the
+   size of the bet and aligning it to TOGAF 9 governance.
+
+
+
+
+                                 Jesse Myer · Resume · jessemyer.com · page 2
+Nationwide                                                                     June 2010 to October 2013
+Enterprise Architect | Columbus, OH
+ • Prescreen of One: architected a real-time credit prescreen inside the service call at Nationwide
+   Bank. 2013 Nationwide CEO Award.
+ • Core contributor to one of the most complete TOGAF metamodel repositories in the industry, with
+   200+ IS services cataloged. Delivered quarterly roadmaps for the Exclusive and Independent
+   Channel portfolio.
+ • Operationalized enterprise data virtualization with Denodo across 250+ dependent systems; 5x
+   performance gain on SAS risk modeling.
+
+Consulting engagements                                                    November 2006 to June 2010
+Lead Software Architect and Senior Developer | Columbus, OH
+ • JPMorgan Chase: led 20+ developers on a mainframe-to-modern migration of mortgage special-
+   servicing systems for 1,000+ users. Also Citi, Welspun Global, Bob Evans and others.
+
+AOL                                                                         July 2005 to November 2006
+Software Developer and QA Engineer | Columbus, OH
+ • Built kernel-level test applications and KPI frameworks for AIM and AOL clients on a platform with
+   100M+ users.
+
+Core Skills
+Leadership: Technology strategy and roadmaps, architecture practice building, governance (ARB,
+SRB), executive communication, mentoring, vendor and RFP arbitration, M&A integration, operating
+model design
+AI and data: AI strategy and governance, LLM adoption, MCP and agent frameworks, vector stores,
+RAG, Azure OpenAI, Databricks, Dataiku, data science strategy, Tableau, Informatica, Denodo
+Cloud and platform: AWS, Azure, Terraform, CloudFormation, Cloud Foundry, landing zones,
+migration and TCO, BCDR; Bedrock, Snowflake and Kubernetes at architecture, strategy and
+standards level
+Methods: TOGAF 9 ADM, SEI ATAM, ArchiMate, SAFe, ITIL, SIPOC, Wittij People Centric
+Architecture
+Daily AI toolchain: Claude and Claude Code, Cursor, Gemini, Microsoft 365 Copilot, GitHub Copilot,
+NotebookLM, Perplexity, Midjourney
+
+Certifications, Education and Additional
+TOGAF 9 Certified Master Architect, The Open Group · SEI CPAA, Carnegie Mellon Software
+Engineering Institute · ITIL v3, AXELOS · AWS Certified Cloud Practitioner · IEEE Digital
+Transformation Expert · Wittij People Centric Architecture
+Associate of Science, Microcomputing Technology, Columbus State Community College (2000 to 2003)
+Writing: eighteen essays and twelve program write-ups at jessemyer.com/perspectives. Also co-owner
+of MyersMiles (motorsports and travel media), COMSCC and SCDA competitor, student pilot.
+
+
+
+
+                                Jesse Myer · Resume · jessemyer.com · page 3
+

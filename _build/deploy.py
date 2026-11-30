@@ -44,7 +44,7 @@ for root, _, files in os.walk(DST):
             if o != s: open(p, 'w', encoding='utf-8').write(o)
 print('img dimensions added:', nd)
 r = [l.replace('.html ', ' ') for l in open(f'{DST}/_redirects').read().splitlines() if l.strip()]
-r += ['/perspective /perspectives 301', '/perspective/* /perspectives 301', '/home / 301', '/resume /experience 301', '/cv /experience 301']
+r += ['/files/Jesse_Myer_Detailed_CV_2026.docx /files/JesseMyer_CV_2026.docx 301', '/files/JesseMyer_ATS_Resume_2026.pdf /files/JesseMyer_Resume_2026.pdf 301', '/files/JesseMyer_ATS_Resume_2026.txt /files/JesseMyer_Resume_2026.txt 301', '/perspective /perspectives 301', '/perspective/* /perspectives 301', '/home / 301', '/resume /experience 301', '/cv /experience 301']
 _s = set(); r = [l for l in r if not (l.split()[0] in _s or _s.add(l.split()[0]))]
 open(f'{DST}/_redirects', 'w').write('\n'.join(r) + '\n')
 open(f'{DST}/_headers', 'w').write('''/*

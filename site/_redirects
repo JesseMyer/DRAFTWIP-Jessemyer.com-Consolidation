@@ -40,6 +40,9 @@
 /contact/ /about 301
 /curriculum-vitae /experience 301
 /curriculum-vitae/ /experience 301
+/files/Jesse_Myer_Detailed_CV_2026.docx /files/JesseMyer_CV_2026.docx 301
+/files/JesseMyer_ATS_Resume_2026.pdf /files/JesseMyer_Resume_2026.pdf 301
+/files/JesseMyer_ATS_Resume_2026.txt /files/JesseMyer_Resume_2026.txt 301
 /perspective/* /perspectives 301
 /home / 301
 /resume /experience 301
