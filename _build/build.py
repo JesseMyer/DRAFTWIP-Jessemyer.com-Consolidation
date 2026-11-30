@@ -119,9 +119,11 @@ def decor(b):
     b = re.sub(r'\s*→</a>', CH + '</a>', b)
     return re.sub(r'(<p class="mono eyebrow"[^>]*>)', r'\1' + CH.replace('class="chev"', 'class="chev l"'), b)
 BASE = 'https://jessemyer.com/'; SITEMAP = []; OGS = []
-PERSON = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Jesse Myer', 'url': BASE, 'jobTitle': 'Enterprise and AI Architect', 'worksFor': {'@type': 'Organization', 'name': 'Wittij Consulting'}, 'description': 'Enterprise and AI architect. TOGAF 9 Master Architect with 20+ years across seven Fortune 100 firms.', 'address': {'@type': 'PostalAddress', 'addressRegion': 'CT', 'addressCountry': 'US'}, 'sameAs': ['https://www.linkedin.com/in/jessemyer', 'https://github.com/JesseMyer', 'https://myersmiles.com'], 'knowsAbout': ['Enterprise architecture', 'AI strategy', 'TOGAF', 'M&A integration', 'Cloud architecture', 'Data architecture']}
+PERSON = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Jesse Myer', 'url': BASE, 'image': BASE + 'lm/head.jpg', 'jobTitle': 'Enterprise and AI Architect', 'worksFor': {'@type': 'Organization', 'name': 'Wittij Consulting'}, 'description': 'Enterprise and AI architect. TOGAF 9 Master Architect with 20+ years across seven Fortune 100 firms.', 'address': {'@type': 'PostalAddress', 'addressRegion': 'CT', 'addressCountry': 'US'}, 'sameAs': ['https://www.linkedin.com/in/jessemyer', 'https://github.com/JesseMyer', 'https://myersmiles.com'], 'knowsAbout': ['Enterprise architecture', 'AI strategy', 'TOGAF', 'M&A integration', 'Cloud architecture', 'Data architecture']}
+TITLES = {'p/digital-transformation-3-adapt-or-die.html': 'Digital Transformation 3.0: Adapt or Die · Jesse Myer', 'p/digital-transformation-3-how.html': 'Digital Transformation 3.0: How? · Jesse Myer', 'p/digital-transformation-3-enterprise-eudaimonia.html': 'Digital Transformation 3.0: Enterprise Eudaimonia · Myer'}
 def page(path, title, body, desc='', kind='website', og=None, year=None, base=False):
-    if len(title) > 60 and ' · Jesse Myer' in title:
+    title = TITLES.get(path, title)
+    if len(title) > 60 and ' · Jesse Myer' in title and path not in TITLES:
         t0 = title.replace(' · Jesse Myer', ''); t0 = re.split(r'[:,;] ', t0)[0] if len(re.split(r'[:,;] ', t0)[0]) >= 18 else t0
         title = (t0 if len(t0) <= 46 else t0[:46].rsplit(' ', 1)[0]) + ' · Jesse Myer'
     if len(desc) < 110:
@@ -132,7 +134,7 @@ def page(path, title, body, desc='', kind='website', og=None, year=None, base=Fa
     if path != '404.html': SITEMAP.append(url)
     ld = [dict(PERSON)] if path in ('index.html', 'about.html') else ([{'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': 'Experience · Jesse Myer', 'url': BASE + 'experience.html', 'mainEntity': {k: v for k, v in PERSON.items() if k != '@context'}}] if path == 'experience.html' else [])
     if kind == 'article':
-        a_ = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title.replace(' · Jesse Myer', ''), 'description': desc, 'url': url, 'image': ogi, 'author': {'@type': 'Person', 'name': 'Jesse Myer', 'url': BASE}}
+        a_ = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title.replace(' · Jesse Myer', '').replace(' · Myer', ''), 'description': desc, 'url': url, 'mainEntityOfPage': url, 'inLanguage': 'en-US', 'image': ogi, 'author': {'@type': 'Person', 'name': 'Jesse Myer', 'url': BASE}, 'publisher': {'@type': 'Person', 'name': 'Jesse Myer', 'url': BASE}}
         if year and int(str(year)[:4]) >= 2022: a_['datePublished'] = str(year)[:10]
         ld.append(a_); ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Projects & Perspectives', 'item': BASE + 'perspectives.html'}, {'@type': 'ListItem', 'position': 2, 'name': title.replace(' · Jesse Myer', ''), 'item': url}]})
     ART_ = ('<meta property="article:author" content="Jesse Myer">' + (f'<meta property="article:published_time" content="{str(year)[:10]}">' if year and int(str(year)[:4]) >= 2022 else '')) if kind == 'article' else ''

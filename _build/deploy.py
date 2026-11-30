@@ -22,6 +22,27 @@ for root, _, files in os.walk(DST):
             s = re.sub(r'href=(["\'])((?:\.\./|p/)*)([A-Za-z0-9_-]+)\.html(#[A-Za-z0-9_-]*)?\1', rel, s)
             s = re.sub(r'href=(["\'])/([A-Za-z0-9/_-]+)\.html(#[A-Za-z0-9_-]*)?\1', lambda m: f'href={m.group(1)}/{"" if m.group(2) == "index" else m.group(2)}{m.group(3) or ""}{m.group(1)}', s)
         if s != o: open(p, 'w', encoding='utf-8').write(s); n += 1
+from PIL import Image as _I
+_dims = {}; nd = 0
+def _wh(m, root):
+    global nd
+    tag = m.group(0)
+    if ' width=' in tag or 'data:' in tag: return tag
+    src = re.search(r' src="([^"]+)"', tag)
+    if not src or src.group(1).startswith('http'): return tag
+    fp = os.path.normpath(os.path.join(root, src.group(1)))
+    if fp not in _dims:
+        try: _dims[fp] = _I.open(fp).size
+        except Exception: _dims[fp] = None
+    if not _dims[fp]: return tag
+    nd += 1; return tag[:-1] + f' width="{_dims[fp][0]}" height="{_dims[fp][1]}">'
+for root, _, files in os.walk(DST):
+    for f in files:
+        if f.endswith('.html'):
+            p = os.path.join(root, f); s = open(p, encoding='utf-8').read()
+            o = re.sub(r'<figure[^>]*>.*?</figure>', lambda fm: re.sub(r'<img [^>]*>', lambda m: _wh(m, root), fm.group(0)), s, flags=re.S)
+            if o != s: open(p, 'w', encoding='utf-8').write(o)
+print('img dimensions added:', nd)
 r = [l.replace('.html ', ' ') for l in open(f'{DST}/_redirects').read().splitlines() if l.strip()]
 r += ['/perspective /perspectives 301', '/perspective/* /perspectives 301', '/home / 301', '/resume /experience 301', '/cv /experience 301']
 _s = set(); r = [l for l in r if not (l.split()[0] in _s or _s.add(l.split()[0]))]
@@ -32,6 +53,9 @@ open(f'{DST}/_headers', 'w').write('''/*
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
+
+https://draftwip-jessemyer-com-consolidation.jessemyer.workers.dev/*
+  X-Robots-Tag: noindex
 
 /anim/*
   Cache-Control: public, max-age=2592000
