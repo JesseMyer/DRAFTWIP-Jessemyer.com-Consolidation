@@ -157,6 +157,20 @@ def archive(r=''):
     latest = ''
     return f'{latest}<div class="sech" id="archive"><div class="chips" role="group" aria-label="Filter by topic">{chips}</div></div><div class="grid" id="archive-grid">' + ''.join(card(i, r) for i in order) + '</div>'
 # ---------- images
+GIFSICLE = '/tmp/wm/node_modules/gifsicle/vendor/gifsicle'; OWN_ANIM = {'zui-architecture-template'}
+def wmgif(src, dst, im):
+    # original frames, one small domain mark in the quietest corner, URL in the GIF comment block
+    from PIL import ImageStat
+    W, H = im.size; tw, th = 96, 16; best = None
+    for name, (x, y) in {'br': (W - tw - 8, H - th - 6), 'bl': (8, H - th - 6), 'tr': (W - tw - 8, 6), 'tl': (8, 6)}.items():
+        sd = 0; lum = 0
+        for fr in (0, im.n_frames // 2, im.n_frames - 1):
+            im.seek(fr); st = ImageStat.Stat(im.convert('L').crop((x, y, x + tw, y + th))); sd += st.stddev[0]; lum += st.mean[0] / 3
+        if best is None or sd < best[0] - 2: best = (sd, name, lum)
+    _, name, lum = best; xy = {'br': 'x=w-tw-8:y=h-th-7', 'bl': 'x=8:y=h-th-7', 'tr': 'x=w-tw-8:y=7', 'tl': 'x=8:y=7'}[name]; col = 'white@0.6' if lum < 128 else 'black@0.5'
+    tmp = dst + '.tmp.gif'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-filter_complex', f"[0:v]drawtext=fontfile=/home/claude/ttf/IBMPlexMono-Regular.ttf:text='jessemyer.com':fontsize=11:fontcolor={col}:{xy},split[a][b];[a]palettegen=stats_mode=full:reserve_transparent=0[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", tmp], check=True)
+    subprocess.run([GIFSICLE, '-O3', '--comment', 'https://jessemyer.com', tmp, '-o', dst], check=True); os.remove(tmp); print('watermarked', dst, name, os.path.getsize(dst) // 1024, 'KB')
 imgcache = {}
 def asset(url, slug):
     url = url.split('?')[0]; f = url2file.get(url)
@@ -167,12 +181,7 @@ def asset(url, slug):
         im = Image.open(src); fmt = im.format; anim = getattr(im, 'is_animated', False)
         if anim:
             out = f'img/p/{slug}-{n}.gif'
-            if os.path.getsize(src) > 300_000:
-                out = f'img/p/{slug}-{n}.mp4'; w = min(900, im.size[0]) // 2 * 2
-                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', f'scale={w}:-2:flags=lanczos', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', f'{OUT}/{out}'], check=True)
-                im.seek(min(im.n_frames - 1, 2)); im.convert('RGB').save(f'{OUT}/{out[:-4]}.jpg', quality=78)
-            elif os.path.getsize(src) > 900_000_000:
-                w = min(560, im.size[0]); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', f'fps=10,scale={w}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', f'{OUT}/{out}'], check=True)
+            if slug in OWN_ANIM: wmgif(src, f'{OUT}/{out}', im)
             else: shutil.copy(src, f'{OUT}/{out}')
         else:
             alpha = im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA')
@@ -201,7 +210,6 @@ def clean_text(node):
     return node.decode_contents().strip()
 def media(loc, alt, slug):
     alt = alt or ('Figure from ' + slug.replace('-', ' '))
-    if loc.endswith('.mp4'): return f'<video class="lv" muted loop playsinline preload="none" poster="../{loc[:-4]}.jpg" data-src="../{loc}" aria-label="{E(alt)}"></video>'
     return f'<img src="../{loc}" alt="{E(alt)}" loading="lazy">'
 def convert(body_html, slug):
     soup = BeautifulSoup(body_html, 'html.parser'); out = []
@@ -463,6 +471,7 @@ about_body = """
 <p>Today I work at Wittij Consulting as an enterprise architect and AI advisor. Through Wittij I advised the Chief Architect's office at Lincoln Financial Group, and I now advise NHPRI.</p>
 <h2>Still here, sharper than ever</h2>
 <p>I was diagnosed with stage 3 esophageal cancer. Treatment was an esophagectomy and reconstruction, five rounds of FLOT chemotherapy, and time in the ICU. I beat it.</p>
+<p>I now volunteer as a Survivorship Advocate at Yale Smilow Cancer Hospital.</p>
 <p>I'm still here. The experience reinforced the philosophy I have always brought to this work: zero wishful thinking, a clear path forward, and the honesty to tell you what you need to hear. You remember the good people more than the projects you completed. Thank you, Yale Smilow Cancer Hospital.</p>
 <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/YdfjKOq7Ysw" title="The comeback" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <p class="cap">The comeback. <a href="https://www.youtube.com/watch?v=YdfjKOq7Ysw">Watch on YouTube</a></p>

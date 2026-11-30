@@ -4,8 +4,8 @@ exports.C = {
   tagline: 'Clarity from complexity.',
   headline: 'Technology Leadership  ·  Enterprise Architecture  ·  AI Strategy',
   contact: ['Connecticut, New England, United States; remote-native', '1-614-309-4272', 'jessemyer.com', 'linkedin.com/in/jessemyer'],
-  creds: 'TOGAF 9 Master Architect  ·  SEI CPAA  ·  ITIL v3  ·  AWS Cloud Practitioner  ·  IEEE Digital Transformation Expert',
-  open: 'Open to Technology Leadership roles: CTO, Chief Architect, VP Architecture, AI Strategy.',
+  creds: 'TOGAF 9 Master Architect, SEI CPAA, ITIL v3, AWS Cloud Practitioner, IEEE Digital Transformation Expert',
+  open: 'Technology Leadership: CTO, Chief Architect, VP Architecture, AI Strategy',
   summary: [
     'I take ownership of the architecture function and the technology roadmap, and I mentor the architects and engineers who carry the work forward. Twenty-plus years, seven Fortune 100 enterprises, and more than 500 programs across insurance, healthcare, financial services and industrial services.',
     'The through-line is consistent: walk into the hardest estate in the building, map it honestly, and leave a plan that survives contact with the organization. That has meant a $3.3B acquisition moved to AWS before a contractual deadline, a $3B line of business pulled back from platform failure, and governance for 1,500+ architecture reviews a year without becoming the bottleneck.',
@@ -100,6 +100,7 @@ exports.C = {
   ],
   writing: 'Eighteen essays and twelve program write-ups at jessemyer.com/perspectives, including "A Case for A.I. for E.A." (2017), "Enterprise Architecture Archaeology", "Can AI do EA work?", "Identity Insurance 2125" and "Twelve Programs, One Site".',
   additional: 'Savanna and I operate MyersMiles, a motorsports and travel media company (myersmiles.com). We photograph the events and I drive in them: active COMSCC and SCDA competitor, official photographers at 40+ events. Student pilot.',
+  volunteer: 'Volunteer: Survivorship Advocate, Yale Smilow Cancer Hospital, 2025 to present.',
   soft: [
     ['Complexity navigation', 'Walks into tangled, politically charged environments and produces a clear, actionable path forward, whether the starting point is one outdated diagram or a 2,000-application portfolio.'],
     ['Political survivability', 'Recommends what is technically correct and survivable in the organization. Holds the line on the better recommendation without torching the relationships needed to implement it.'],

@@ -11,9 +11,10 @@
 <li><strong>Claude</strong> did the heavy lifting: drafting the specifications from my source documents, writing the generators, and reviewing its own output against the facts.</li>
 <li><strong>Cursor</strong> is where I read the code and made changes by hand when I wanted to.</li>
 <li><strong>Git and GitHub</strong> hold every version; the first site was served straight from a branch with GitHub Pages.</li>
+<li><strong>Cloudflare</strong> serves the finished site and rebuilds it on every push to the repository, in about ninety seconds.</li>
 <li><strong>pptxgenjs</strong> generated an 88-slide deck from the same specifications, in dark and light themes.</li>
 <li><strong>Python and Pillow</strong> drew every animation: more than sixty of them, a new one for each idea, drawn by code.</li>
-<li><strong>Gifsicle</strong> compressed the animations, and <strong>ffmpeg</strong> turned them into video for the web.</li>
+<li><strong>Gifsicle</strong> compressed the animations, and <strong>ffmpeg</strong> turned the program animations into video for the web.</li>
 <li><strong>Playwright</strong> rendered titles and backgrounds to images, and later ran the automated checks.</li>
 </ul>
 <p>The working method was simple and I would use it again: direct, review, correct. I gave direction, read what came back as a skeptic, and corrected it. The corrections are the part worth describing.</p>
@@ -30,12 +31,21 @@
 <p>A few things in this build would have been a team's work a few years ago.</p>
 <ul>
 <li>Old essays were converted to a magazine layout, with columns and shaped images, by rule and not by hand.</li>
-<li>Heavy animations were converted to video, which took the whole site from 141 MB to 98 MB in one pass.</li>
+<li>Program animations are served as video, which keeps the long pages light.</li>
 <li>Photographs fade into contour maps traced from the photo itself, using OpenCV and scikit-image.</li>
-<li>An automated audit with Playwright and axe-core checked every page; the accessibility findings went from three types to none.</li>
+<li>An automated audit with Playwright and axe-core checked every page at desktop and phone sizes; the accessibility findings went from three types to none.</li>
 <li>Search metadata, social preview images, a sitemap and redirects for the old addresses are generated on every build.</li>
 </ul>
 <p>The point is not the tools. It is that one architect, directing and reviewing, can now run the whole pipeline: content, design, code, media and quality checks.</p>
+<h2>The cutover</h2>
+<p>The old site ran on a hosted site builder, the experience site on GitHub Pages. Both are now one static site on Cloudflare, with the repository as the system of record: a push is a release.</p>
+<p>The rule for the move was the one I hold clients to: no link breaks. Every old address was inventoried and given a destination, including the retired experience site and the old document downloads. Then the redirects were tested against the live domain, not assumed: 71 old addresses, the www and bio hosts, and plain HTTP all land where they should.</p>
+<p>The same pass checked what a search engine sees. Every page has one canonical address, a unique title and valid structured data. Licence plates in the track photographs were blurred before anything went public.</p>
+<h2>One source, more views</h2>
+<p>The resume and the CV used to be separate documents that drifted. They are now generated from a single content file, in the site's own typefaces, so a corrected fact changes both. The CV adds what a page can carry and a resume cannot: a domain radar, a career timeline and a block of numbers for each program. The LinkedIn copy and banners come from the same source and carry the same contour lines as the photographs here.</p>
+<h2>One decision I reversed</h2>
+<p>I converted the animated diagrams in the older essays to video. It took the site from 141 MB to 98 MB, and it was the wrong call. The video was softer than the originals, and a reader could no longer save an animation and drop it into a deck, which is the reason those essays exist.</p>
+<p>The original GIFs are back, sharp and copyable, and the site is heavier for it. The tradeoff is weight against usefulness, and for that content usefulness wins. The ones I made carry a small jessemyer.com mark.</p>
 <h2>Still open</h2>
-<p>Consolidation is ongoing, and I would rather say what is unfinished than imply it is done. The programs still need a view of how each would be built on today's services. The resume and LinkedIn have to be brought into line with the site. And the cutover from the old addresses has to keep every existing link working.</p>
-<p>The lesson is the one I give clients. Pick a system of record, generate the views from it, and write the decisions down. It turns out that applies to an architect's own story as much as to an enterprise.</p>
+<p>I would rather say what is unfinished than imply it is done. The programs still need a view of how each would be built on today's services. Email authentication for the domain is not set up yet. And the old hosting plan has to be retired once the new site has run clean for a while.</p>
+<p>The lesson is the one I give clients. Pick a system of record, generate the views from it, and write the decisions down, including the ones you reverse. It turns out that applies to an architect's own story as much as to an enterprise.</p>

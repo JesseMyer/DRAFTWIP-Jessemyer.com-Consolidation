@@ -19,16 +19,22 @@ let secN = 0;
 const h1 = (text, icon) => [new Paragraph({ spacing: { before: 320, after: 0 }, keepNext: true, border: { top: { style: BorderStyle.SINGLE, size: 10, color: TEAL, space: 8 } }, children: [...(icon ? [img('i_' + icon, 13, 13), t('  ')] : []), t(String(++secN).padStart(2, '0') + '  /  ' + text.toUpperCase(), { font: MONO, size: 15, color: TEAL, characterSpacing: 40 })] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, children: [t(text)] })];
 const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, spacing: { after: 70, line: 276 }, children: [t(text)] });
-const link = (text, url) => new ExternalHyperlink({ link: url, children: [t(text, { color: TEAL })] });
+const link = (text, url) => new ExternalHyperlink({ link: url, children: [t(text, { color: TEAL, size: 19 })] });
 const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, noB = { top: none, bottom: none, left: none, right: none };
-const contactLines = () => [
-  new Paragraph({ spacing: { after: 40 }, children: [t(C.contact[0] + '   |   ' + C.contact[1] + '   |   ', { size: 19, color: MUTE }), link('jessemyer.com', 'https://jessemyer.com'), t('   |   ', { color: MUTE, size: 19 }), link('linkedin.com/in/jessemyer', 'https://www.linkedin.com/in/jessemyer')] }),
-  new Paragraph({ spacing: { after: 60 }, children: [t(C.creds, { size: 18, color: MUTE })] }),
-  new Paragraph({ spacing: { after: 100 }, children: [t(C.open, { font: BOLD, size: 20, color: TEAL })] })];
+const LBL = 1500;
+const hrow = (label, kids, last) => new Paragraph({ spacing: { before: 0, after: last ? 110 : 36, line: 264 }, indent: { left: LBL, hanging: LBL }, tabStops: [{ type: TabStopType.LEFT, position: LBL }],
+  border: last ? { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'C9D3CD', space: 7 } } : undefined,
+  children: [t(label.toUpperCase(), { font: MONO, size: 14, color: TEAL, characterSpacing: 36 }), t('\t'), ...kids] });
+const dot = () => t('   \u00B7   ', { color: 'A9B5AF', size: 19 });
+const contactLines = (rule) => [
+  ...(rule ? [new Paragraph({ spacing: { before: 0, after: 70 }, border: { top: { style: BorderStyle.SINGLE, size: 6, color: 'C9D3CD', space: 1 } }, children: [] })] : []),
+  hrow('Open to', [t(C.open, { font: BOLD, size: 19, color: INK })]),
+  hrow('Contact', [t(C.contact[1], { size: 19, color: INK }), dot(), link('jessemyer.com', 'https://jessemyer.com'), dot(), link('linkedin.com/in/jessemyer', 'https://www.linkedin.com/in/jessemyer')]),
+  hrow('Location', [t(C.contact[0], { size: 19, color: INK })]),
+  hrow('Credentials', [t(C.creds.replace(' ITIL v3,', ''), { size: 19, color: INK })], true)];
 function resumeHeader() {
   return [new Paragraph({ spacing: { after: 0 }, children: [t(C.name, { font: SERIF, size: 60, color: INK })] }),
-    new Paragraph({ spacing: { after: 70 }, children: [t(C.tagline, { font: SERIF, size: 27, color: TEAL })] }),
-    new Paragraph({ spacing: { after: 70 }, children: [t(C.headline.toUpperCase(), { font: MONO, size: 16, color: INK, characterSpacing: 30 })] }), ...contactLines()];
+    new Paragraph({ spacing: { after: 110 }, children: [t(C.tagline, { font: SERIF, size: 27, color: TEAL })] }), ...contactLines(true)];
 }
 function statTable(rows) {
   const n = rows.length, cw = Math.floor(CW / n), widths = rows.map((_, i) => i === n - 1 ? CW - cw * (n - 1) : cw);
@@ -59,7 +65,7 @@ const resume = [...resumeHeader(), ...h1r('Professional Summary'), p(C.summary[0
   ...h1r('Professional Experience'), ...C.roles.flatMap(r => role(r, false)),
   ...h1r('Core Skills'), ...skillsP(),
   ...h1r('Certifications, Education and Additional'), p(C.certs.map(c => c.replace(/ \(.*\)$/, '')).join('  ·  ')), p(C.edu),
-  p('Writing: eighteen essays and twelve program write-ups at jessemyer.com/perspectives. Savanna and I operate MyersMiles (motorsports and travel media); COMSCC and SCDA competitor; student pilot.')];
+  p('Writing: eighteen essays and twelve program write-ups at jessemyer.com/perspectives. Savanna and I operate MyersMiles (motorsports and travel media); COMSCC and SCDA competitor; student pilot. Volunteer: Survivorship Advocate, Yale Smilow Cancer Hospital (2025 to present).')];
 // ---------- CV
 secN = 0;
 const lede = new Paragraph({ spacing: { after: 140, line: 320 }, children: [t(C.summary[0], { font: SERIF, size: 28, color: INK })] });
@@ -90,7 +96,7 @@ const cv = [new Paragraph({ spacing: { after: 120 }, children: [img('cover', 672
   ...h1('Certifications and Education', 'checklist'), ...C.certs.map(bullet), bullet(C.edu),
   ...h1('In Their Words', 'handshake'), ...C.recs.slice(2).map(([q, a]) => pull(q, a)),
   ...h1('Writing', 'book'), p('Eighteen essays and twelve program write-ups at jessemyer.com/perspectives.'), p(C.essays.join('   ·   '), { r: { size: 19, color: MUTE } }),
-  ...h1('Beyond Work', 'camera'), p(C.additional), p('Icons by Icons8.', { r: { size: 14, color: MUTE } })];
+  ...h1('Beyond Work', 'camera'), p(C.additional), p(C.volunteer), p('Icons by Icons8.', { r: { size: 14, color: MUTE } })];
 const mk = (children, label, title) => new Document({ creator: 'Jesse Myer', title, description: title, styles, numbering, fonts, sections: [sect(children, label)] });
 Packer.toBuffer(mk(resume, 'Resume', 'Jesse Myer Resume')).then(x => fs.writeFileSync('JesseMyer_Resume_2026.docx', x));
 Packer.toBuffer(mk(cv, 'Curriculum Vitae', 'Jesse Myer Curriculum Vitae')).then(x => fs.writeFileSync('JesseMyer_CV_2026.docx', x));

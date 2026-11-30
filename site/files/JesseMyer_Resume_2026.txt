@@ -1,11 +1,11 @@
 Jesse Myer
 Clarity from complexity.
-TECHNOLOGY LEADERSHIP             ·   ENTERPRISE ARCHITECTURE              ·    AI STRATEGY
 
-Connecticut, New England, United States; remote-native | 1-614-309-4272 | jessemyer.com |
-linkedin.com/in/jessemyer
-TOGAF 9 Master Architect · SEI CPAA · ITIL v3 · AWS Cloud Practitioner · IEEE Digital Transformation Expert
-Open to Technology Leadership roles: CTO, Chief Architect, VP Architecture, AI Strategy.
+OPEN   TO       Technology Leadership: CTO, Chief Architect, VP Architecture, AI Strategy
+CONTACT         1-614-309-4272 · jessemyer.com · linkedin.com/in/jessemyer
+LOCATION        Connecticut, New England, United States; remote-native
+CREDENTIALS     TOGAF 9 Master Architect, SEI CPAA, AWS Cloud Practitioner, IEEE Digital Transformation Expert
+
 
 
 Professional Summary
@@ -19,7 +19,7 @@ architecture reviews a year without becoming the bottleneck.
 
 
 Professional Experience
-Wittij Consulting                                                                            October 2018 to Present
+Wittij Consulting                                                                       October 2018 to Present
 Enterprise Architect and AI Practitioner | Remote
 Embedded advisor placed with enterprise clients. Through Wittij I advised the Chief Architect's office at
 Lincoln Financial Group, and I now advise NHPRI.
@@ -41,9 +41,7 @@ Lincoln Financial Group (Fortune 150), advisor to the VP Chief Architect
    integrated, 2+ PB moved to AWS, 3,000+ users onboarded, 150+ artifacts across 12 SAFe trains, all
    before the transition-services deadline.
 
-
-
-                             JESSE MYER     ·    RESUME    ·    JESSEMYER.COM      ·   1
+                           JESSE MYER     ·   RESUME    ·    JESSEMYER.COM    ·    1
  • Cloud Readiness (2020): scored 2,000+ applications for AWS with 100+ metrics each in one executive
    dashboard; first enterprise TCO by technology stack.
  • Signal from Noise (2021): data science strategy that normalized 70%+ of Salesforce activity data and
@@ -133,6 +131,7 @@ Wittij People Centric Architecture
 Associate of Science, Microcomputing Technology, Columbus State Community College (2000 to 2003)
 Writing: eighteen essays and twelve program write-ups at jessemyer.com/perspectives. Savanna and I
 operate MyersMiles (motorsports and travel media); COMSCC and SCDA competitor; student pilot.
+Volunteer: Survivorship Advocate, Yale Smilow Cancer Hospital (2025 to present).
 
 
 
