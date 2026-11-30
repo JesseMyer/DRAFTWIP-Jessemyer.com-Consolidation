@@ -1,0 +1,4 @@
+Author: Jesse Myer, enterprise and AI architect
+Site: https://jessemyer.com
+Contact: https://www.linkedin.com/in/jessemyer
+Built with: Python generator, Claude, Cursor, Git, Pillow, gifsicle, ffmpeg, Playwright

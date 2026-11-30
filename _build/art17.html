@@ -1,0 +1,41 @@
+<p>Twelve programs across six employers, told three different ways on three different websites. That was the state of my own estate, and I would have flagged it in anyone else's. This is how it became one story format and one site, and what I built it with.</p>
+<h2>One grammar for twelve programs</h2>
+<p>The raw material was scattered: a CV, a resume, LinkedIn recommendations, and my own memory of programs that ran from a real-time credit decision to a $3.3B acquisition. Each had been described differently depending on who asked.</p>
+<p>The fix was a single grammar. Every program is told as Situation, Task, Action and Result, then two parts most interview stories skip: the tradeoffs, with what each decision cost, and the leadership behaviors the work actually shows. Twelve programs, one shape, so a reader can compare them.</p>
+<p>The programs then sort into three lanes: live customer and media work, cloud migration and platform, and data, scale and governance. The lanes are the navigation. They let a reader who cares about one kind of problem find four examples of it without reading all twelve.</p>
+<p>Two labels kept the numbers honest. Anything I estimated is marked as an estimate, and anything I calculated from other figures is marked as derived. If a number carries neither label, it is on the record.</p>
+<figure class="skf" tabindex="0">SANKEY1<figcaption>How the alignment flows: six employers, twelve programs, three lanes, one story format. Band width is the number of programs.</figcaption></figure>
+<h2>The toolchain</h2>
+<p>None of this was typed by hand into a slide tool. The content lives in specification files, one entry per program, and everything a reader sees is generated from them. One edit to a fact feeds the deck and the site at once.</p>
+<ul>
+<li><strong>Claude</strong> did the heavy lifting: drafting the specifications from my source documents, writing the generators, and reviewing its own output against the facts.</li>
+<li><strong>Cursor</strong> is where I read the code and made changes by hand when I wanted to.</li>
+<li><strong>Git and GitHub</strong> hold every version; the first site was served straight from a branch with GitHub Pages.</li>
+<li><strong>pptxgenjs</strong> generated an 88-slide deck from the same specifications, in dark and light themes.</li>
+<li><strong>Python and Pillow</strong> drew every animation: more than sixty of them, a new one for each idea, drawn by code.</li>
+<li><strong>Gifsicle</strong> compressed the animations, and <strong>ffmpeg</strong> turned them into video for the web.</li>
+<li><strong>Playwright</strong> rendered titles and backgrounds to images, and later ran the automated checks.</li>
+</ul>
+<p>The working method was simple and I would use it again: direct, review, correct. I gave direction, read what came back as a skeptic, and corrected it. The corrections are the part worth describing.</p>
+<h2>What the review caught</h2>
+<p>A model that writes fluently will also write a flattering sentence that is not true. Three corrections from this build are now rules.</p>
+<p>The first draft had me running a 100-person AI team. I did not. I mentored one technical analyst through a small proof of concept, and that seed grew into the team after I left. The honest version is the better story.</p>
+<p>A second draft credited a platform rescue to the wrong team, and a third filed the virtual reality work under the wrong program at the same employer. Both read perfectly well. Both were wrong. Fluency is not evidence, and the review step is where the architecture discipline goes.</p>
+<h2>Consolidating the estate</h2>
+<p>With the programs aligned, the larger mess was obvious. My writing lived on one site, my experience on a second, the twelve programs on a third, and LinkedIn said something slightly different from all of them. Four sources, no system of record.</p>
+<p>So I ran my own playbook. Inventory first: seventeen essays and 181 assets exported from the old site, the twelve program specifications, the bio site's impact figures and photo portfolio, and the LinkedIn profile. Then one decision per item: keep, merge or retire.</p>
+<p>The target is one static site built by one generator. A single Python program reads every source and writes every page, so the navigation, the type and the rules are the same everywhere. A rule such as “no dates on projects” is applied once, in code, and holds on every page.</p>
+<figure class="skf" tabindex="0">SANKEY2<figcaption>The consolidation: four sources, one generator, one site. Band width is a rough share of content, not an exact count.</figcaption></figure>
+<h2>What the modern stack made possible</h2>
+<p>A few things in this build would have been a team's work a few years ago.</p>
+<ul>
+<li>Old essays were converted to a magazine layout, with columns and shaped images, by rule and not by hand.</li>
+<li>Heavy animations were converted to video, which took the whole site from 141 MB to 98 MB in one pass.</li>
+<li>Photographs fade into contour maps traced from the photo itself, using OpenCV and scikit-image.</li>
+<li>An automated audit with Playwright and axe-core checked every page; the accessibility findings went from three types to none.</li>
+<li>Search metadata, social preview images, a sitemap and redirects for the old addresses are generated on every build.</li>
+</ul>
+<p>The point is not the tools. It is that one architect, directing and reviewing, can now run the whole pipeline: content, design, code, media and quality checks.</p>
+<h2>Still open</h2>
+<p>Consolidation is ongoing, and I would rather say what is unfinished than imply it is done. The programs still need a view of how each would be built on today's services. The resume and LinkedIn have to be brought into line with the site. And the cutover from the old addresses has to keep every existing link working.</p>
+<p>The lesson is the one I give clients. Pick a system of record, generate the views from it, and write the decisions down. It turns out that applies to an architect's own story as much as to an enterprise.</p>
