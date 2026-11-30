@@ -130,7 +130,7 @@ def page(path, title, body, desc='', kind='website', og=None, year=None, base=Fa
     if len(desc) > 158: desc = desc[:156].rsplit(' ', 1)[0].rstrip(',;:') + '…'
     url = BASE + ('' if path == 'index.html' else path); ogi = BASE + 'og/' + (og or 'default') + '.jpg'
     if path != '404.html': SITEMAP.append(url)
-    ld = [dict(PERSON)] if path in ('index.html', 'about.html') else []
+    ld = [dict(PERSON)] if path in ('index.html', 'about.html') else ([{'@context': 'https://schema.org', '@type': 'ProfilePage', 'name': 'Experience · Jesse Myer', 'url': BASE + 'experience.html', 'mainEntity': {k: v for k, v in PERSON.items() if k != '@context'}}] if path == 'experience.html' else [])
     if kind == 'article':
         a_ = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title.replace(' · Jesse Myer', ''), 'description': desc, 'url': url, 'image': ogi, 'author': {'@type': 'Person', 'name': 'Jesse Myer', 'url': BASE}}
         if year and int(str(year)[:4]) >= 2022: a_['datePublished'] = str(year)[:10]

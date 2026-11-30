@@ -8,7 +8,7 @@ for f in ['index.html', 'perspectives.html', 'experience.html', 'about.html'] + 
     if key in FIX: d = FIX[key]
     else:
         st = re.search(r'<p class="stand">(.*?)</p>', t, re.S); st = html.unescape(re.sub(r'<[^>]+>', '', st.group(1))).strip() if st else ''
-        body = re.search(r'<article class="prose">(.*?)</article>', t, re.S); first = ''
+        body = re.search(r'<article class="prose[^"]*">(.*?)</article>', t, re.S); first = ''
         if body:
             m = re.search(r'<p>(.{60,}?)</p>', body.group(1), re.S); first = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
         else:
