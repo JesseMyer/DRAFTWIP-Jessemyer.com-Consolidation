@@ -248,9 +248,30 @@ def convert(body_html, slug):
 def related(cur, n=3):
     same = [i for i in order if i['topic'] == cur['topic'] and i['slug'] != cur['slug']]; rest = [i for i in order if i['topic'] != cur['topic']]
     return '<section class="next"><p class="mono eyebrow">Keep reading</p><div class="grid" style="margin-top:26px">' + ''.join(card(i, '../') for i in (same + rest)[:n]) + '</div></section>'
-def head(it, title_html, stand, anim_html, year=None):
+TITLE_FX = {
+    'zui-architecture-template': ('PowerPoint 365', 'ZUI Architecture <em>Template</em>', ''),
+    'urban-planning-and-big-data': ('Digital Transformation through', 'Urban Planning Theories and <em>Big Data</em>', ''),
+    'can-ai-do-ea-work': ('', 'Can AI do <em>EA work?</em>', 'ChatGPT + Midjourney'),
+    'ai-assisted-job-search': ('', 'The AI-Assisted <em>Job Search</em>', 'An architect\'s field notes, still in progress'),
+    'fui-animated-gifs-zero-ui': ('', 'FUI, Animated GIFs and <em>Zero UI</em>', 'Engaging presentations and artifacts'),
+    'a-case-for-ai-for-ea': ('', 'A Case for A.I. <em>for E.A.</em>', '')}
+def title_fx(slug, title):
+    # kicker, main and subtitle, with the size stepped by the length of the main line
+    if slug in TITLE_FX: k, m, sub = TITLE_FX[slug]
+    else:
+        k = sub = ''; m = title.strip()
+        if ':' in m:
+            a, b_ = [x.strip() for x in m.split(':', 1)]
+            if a.startswith('Digital Transformation 3.0'): k, m = a, b_
+            else: m, sub = a, b_
+        elif m.count(',') == 1 and all(len(x.split()) >= 2 for x in m.split(',')): m, sub = [x.strip() for x in m.split(',')]
+        w = m.split(' '); m = E(' '.join(w[:-1])) + (' ' if len(w) > 1 else '') + '<em>' + E(w[-1]) + '</em>'
+        if sub: sub = sub[0].upper() + sub[1:]
+    n = len(re.sub(r'<[^>]+>', '', m)); cls = 's1' if n <= 16 else 's2' if n <= 30 else 's3'
+    return cls, (f'<small class="ttk">{E(k)}</small>' if k else '') + f'<span class="ttm">{m}</span>' + (f'<small class="tts">{E(sub)}</small>' if sub else '')
+def head(it, title_html, stand, anim_html, year=None, hc=''):
     by = '<div class="by"><span>Jesse Myer' + (f' · {year}' if year else '') + '</span></div>'
-    return f'<section class="art-head"><div class="plexus par-s" style="inset:-10% 0;mask-image:radial-gradient(800px 500px at 75% 40%,#000,transparent 75%)" aria-hidden="true"></div><div class="wrap" style="max-width:1328px;display:flex;flex-wrap:wrap;gap:48px;align-items:center"><div style="flex:1 1 520px;min-width:0"><p class="mono eyebrow">{E(TOPICS[it["topic"]])}</p><h1>{title_html}</h1><p class="stand">{stand}</p>{by}</div><div style="flex:1 1 420px;min-width:0">{anim_html}</div></div></section>'
+    return f'<section class="art-head"><div class="plexus par-s" style="inset:-10% 0;mask-image:radial-gradient(800px 500px at 75% 40%,#000,transparent 75%)" aria-hidden="true"></div><div class="wrap" style="max-width:1328px;display:flex;flex-wrap:wrap;gap:48px;align-items:center"><div style="flex:1 1 520px;min-width:0"><p class="mono eyebrow">{E(TOPICS[it["topic"]])}</p><h1{hc}>{title_html}</h1><p class="stand">{stand}</p>{by}</div><div style="flex:1 1 420px;min-width:0">{anim_html}</div></div></section>'
 def article(body, topic, back='../'):
     sp = BeautifulSoup(body, 'html.parser'); toc = []
     for bq in sp.find_all('blockquote'):
@@ -323,7 +344,7 @@ dash_total = 0
 for e in ess:
     j = json.load(open(EXP + 'posts/' + e['post']['slug'] + '.json')); e['y'] = j['publishOn']; body = convert(j['body'], e['slug']); body = re.sub(r'\s*—\s*', ', ', body); dash_total += body.count('—')
     anim = f'<img src="../anim/{e["slug"]}-hero.gif" alt="" style="width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:contain;background:#0C1512">'
-    page(f'p/{e["slug"]}.html', j['title'] + ' · Jesse Myer', head(e, E(j['title']), E(e['l']), anim, j['publishOn'][:4]) + article(body, TOPICS[e['topic']]) + related(e), e['l'], kind='article', og=e['slug'], year=j['publishOn'])
+    page(f'p/{e["slug"]}.html', j['title'] + ' · Jesse Myer', head(e, title_fx(e['slug'], j['title'])[1], E(e['l']), anim, j['publishOn'][:4], hc=f' class="{title_fx(e["slug"], j["title"])[0]}"') + article(body, TOPICS[e['topic']]) + related(e), e['l'], kind='article', og=e['slug'], year=j['publishOn'])
 e = NAT; body = open('/home/claude/sitegen/art17.html').read(); assert '—' not in body
 anim = f'<img src="../anim/{e["slug"]}-hero.gif" alt="" style="width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:contain;background:#0C1512">'
 art = article(body, TOPICS[e['topic']]).replace('SANKEY1', open('/home/claude/sitegen/sk1.svg').read()).replace('SANKEY2', open('/home/claude/sitegen/sk2.svg').read())
@@ -426,7 +447,7 @@ IMP = [('$3.2B+', 'Waste Management', 'Business-of-record platform rescue: ident
 def treemap():
     tot = sum(v[4] for v in IMP); w0 = IMP[0][4] / tot * 100; rest = tot - IMP[0][4]; h1 = IMP[1][4] / rest * 100; r2 = IMP[2][4] + IMP[3][4]; r3 = IMP[4][4] + IMP[5][4]; h2 = (100 - h1) * r2 / (r2 + r3) ; h3 = 100 - h1 - h2
     box = [(0, 0, w0, 100), (w0, 0, 100 - w0, h1), (w0, h1, (100 - w0) * IMP[2][4] / r2, h2), (w0 + (100 - w0) * IMP[2][4] / r2, h1, (100 - w0) * IMP[3][4] / r2, h2), (w0, h1 + h2, (100 - w0) * IMP[4][4] / r3, h3), (w0 + (100 - w0) * IMP[4][4] / r3, h1 + h2, (100 - w0) * IMP[5][4] / r3, h3)]
-    return '<div class="tm">' + ''.join(f'<div class="t t{i}" style="left:{x:.2f}%;top:{y:.2f}%;width:{w:.2f}%;height:{h:.2f}%"><div><b>{E(v[0])}</b><strong>{coi(v[1], "mi")}{E(v[1])}</strong><p>{E(v[2])}</p><small>{E(v[3])}</small></div></div>' for i, (v, (x, y, w, h)) in enumerate(zip(IMP, box))) + '</div>'
+    return '<div class="ttm">' + ''.join(f'<div class="t t{i}" style="left:{x:.2f}%;top:{y:.2f}%;width:{w:.2f}%;height:{h:.2f}%"><div><b>{E(v[0])}</b><strong>{coi(v[1], "mi")}{E(v[1])}</strong><p>{E(v[2])}</p><small>{E(v[3])}</small></div></div>' for i, (v, (x, y, w, h)) in enumerate(zip(IMP, box))) + '</div>'
 METH = [('Waste Management', 'Directly attributed and documented. No benchmark applied.'), ('Lincoln Financial', 'Conservative estimate applying Gartner EA ROI benchmarks (441% average five-year return) to documented program outcomes.'), ('UnitedHealth Group', 'Gartner research: ungoverned architecture decisions cost $500K to $5M each to reverse. 1,500+ annual reviews at a 10% prevention rate.'), ('Travelers', 'Forrester Total Economic Impact method: net present value of technology investments, applied to the PaaS migration and API marketplace.'), ('Nationwide', 'McKinsey Global Institute: architecture-led digital transformation delivers 15 to 25% IT cost reduction. Applied to the 250+ system data virtualization program.'), ('Aetna', 'Forrester Total Economic Impact method, applied to the contact center consolidation.')]
 EQ = [('Travelers', 'TRV', '+42%', [85,87,88,90,91,89,93,96,98,95,99,102,104,107,109,111,108,113,116,114,118,119,121,121], [('$85', 'Entry'), ('$121', 'Exit'), ('+$36', 'Per share')], 'Led the $1B+ platform modernization. Travelers outperformed the broader insurance sector during this window.'), ('Waste Management', 'WM', '+38%', [57,58,60,59,62,64,63,66,68,70,69,72,73,74,76,77,78,79], [('$57', 'Entry'), ('$79', 'Exit'), ('+$22', 'Per share')], 'Prevented a $3B+ National Accounts platform failure that would have materialized during this window.'), ('UnitedHealth Group', 'UNH', '+28%', [73,76,78,80,82,84,88,91,93], [('$73', 'Entry'), ('$93', 'Exit'), ('+$20', 'Per share')], 'Matured the architecture technical review process across 55+ agile teams. Stronger governance reduces failed projects and technical debt.'), ('Lincoln Financial', 'LNC', '$3.3B M&A integrated', [52,54,58,62,64,60,55,48,42,38,46,52,58,62,55,50,48,44,40,38], [('$52', 'Entry'), ('$3.3B', 'M&A integrated'), ('7+ yrs', 'Tenure')], 'The stock was hit by industry-wide interest rate cycles and bond market forces. The Liberty Life integration I led built the operational base that helped Lincoln weather them.')]
 def spark(d):

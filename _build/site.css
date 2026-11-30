@@ -300,3 +300,9 @@ html,body{overflow-x:clip}
 #perspectives,.band2.pp{padding-bottom:44px}#perspectives .ss{margin:26px 0 0}.band2.pp #archive-grid{margin-bottom:0}
 .clients>a{display:block;color:inherit;text-decoration:none;border-radius:14px;outline-offset:8px;transition:transform .25s}.clients>a b::after{content:" →";font-size:.6em;color:var(--pri);opacity:0;transition:opacity .2s,margin .2s;margin-left:0}.clients>a:hover b,.clients>a:focus-visible b{color:var(--acc)}.clients>a:hover b::after,.clients>a:focus-visible b::after{opacity:1;margin-left:6px}.clients>a:hover{transform:translateX(4px)}
 .role{scroll-margin-top:110px}.role:target h3{color:var(--acc)}
+
+/* pass 10: article titles step down with length; kicker and subtitle carry the long tail */
+.art-head h1{text-wrap:balance;line-height:.94}.art-head h1 .ttm{display:block}
+.art-head h1.s1{font-size:clamp(50px,7.4vw,112px)}.art-head h1.s2{font-size:clamp(42px,6vw,92px);letter-spacing:-.04em}.art-head h1.s3{font-size:clamp(36px,4.8vw,72px);letter-spacing:-.035em;line-height:.98}
+.art-head h1 .ttk{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(19px,2vw,28px);letter-spacing:-.01em;line-height:1.15;color:var(--ink2);margin:0 0 .5em}
+.art-head h1 .tts{display:block;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(19px,2vw,28px);letter-spacing:-.01em;line-height:1.2;color:var(--ink2);margin:.6em 0 0;max-width:22em;text-wrap:balance}
