@@ -24,6 +24,7 @@ for root, _, files in os.walk(DST):
         if s != o: open(p, 'w', encoding='utf-8').write(s); n += 1
 r = [l.replace('.html ', ' ') for l in open(f'{DST}/_redirects').read().splitlines() if l.strip()]
 r += ['/perspective /perspectives 301', '/perspective/* /perspectives 301', '/home / 301', '/resume /experience 301', '/cv /experience 301']
+_s = set(); r = [l for l in r if not (l.split()[0] in _s or _s.add(l.split()[0]))]
 open(f'{DST}/_redirects', 'w').write('\n'.join(r) + '\n')
 open(f'{DST}/_headers', 'w').write('''/*
   X-Content-Type-Options: nosniff
@@ -31,9 +32,6 @@ open(f'{DST}/_headers', 'w').write('''/*
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
 
 /anim/*
   Cache-Control: public, max-age=2592000

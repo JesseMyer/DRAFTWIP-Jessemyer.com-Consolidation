@@ -40,7 +40,6 @@
 /contact/ /about 301
 /curriculum-vitae /experience 301
 /curriculum-vitae/ /experience 301
-/perspective /perspectives 301
 /perspective/* /perspectives 301
 /home / 301
 /resume /experience 301

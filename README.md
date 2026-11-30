@@ -2,19 +2,10 @@
 
 One static site that replaces the Squarespace jessemyer.com and bio.jessemyer.com.
 
-- `site/` is the deployable output. Cloudflare Pages serves this folder as is.
+- `site/` is the deployable output. Cloudflare Workers static assets serve this folder as is (see wrangler.jsonc).
 - `_build/` holds the generator and its helpers. It is not deployed.
 
-## Cloudflare Pages settings
-
-| Setting | Value |
-|---|---|
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | (empty) |
-| Build output directory | `site` |
-
-`site/_redirects` carries the old Squarespace URLs as 301s. `site/_headers` sets security and cache headers and keeps the `*.pages.dev` address out of search indexes.
+`site/_redirects` carries the old Squarespace URLs as 301s. `site/_headers` sets security and cache headers.
 
 ## Rebuild
 
